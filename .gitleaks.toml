@@ -1,0 +1,4 @@
+title = "bilibili-transcript-article public release"
+
+[extend]
+useDefault = true

@@ -1,0 +1,28 @@
+.project-memory/
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Browser/session material must never enter this repository.
+cookies.txt
+cookies.sqlite
+Cookies
+
+# Downloaded media, subtitle dumps, transcripts, and generated articles.
+*.mp3
+*.m4a
+*.wav
+*.webm
+*.mp4
+*.mkv
+*.srt
+*.vtt
+*.ass
+*.asr.json
+*.simplified.txt
+outputs/
+work/

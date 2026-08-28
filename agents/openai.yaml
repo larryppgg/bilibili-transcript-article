@@ -1,0 +1,4 @@
+interface:
+  display_name: "B站视频文章化转录"
+  short_description: "把B站视频完整转成简体中文并完成校对摘要章节和文章化整理"
+  default_prompt: "请把这个B站视频链接转成简体中文文章稿，先校对，再分段分章节并在开头写摘要。"
