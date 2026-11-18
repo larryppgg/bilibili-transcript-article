@@ -43,3 +43,12 @@ def test_rejects_traditional_chinese_missing_summary_and_raw_line_numbering():
 
     codes = {item["code"] for item in findings}
     assert {"traditional_chinese", "missing_summary", "missing_chapters", "raw_line_numbers"} <= codes
+
+
+def test_short_article_accepts_one_body_section():
+    assert module.validate("# 标题\n\n## 摘要\n\n摘要。\n\n## 正文\n\n一段完整的正文。\n") == []
+
+
+def test_review_notes_alone_do_not_count_as_body():
+    article = "# 标题\n\n## 摘要\n\n摘要。\n\n## 待真人确认\n\n核对专名。\n"
+    assert "missing_chapters" in {finding["code"] for finding in module.validate(article)}

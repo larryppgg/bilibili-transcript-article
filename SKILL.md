@@ -12,7 +12,7 @@ description: Use when a Bilibili video link or raw Chinese transcript must becom
 1. 优先用 `bilibili-ai-subtitle` 检查登录态 AI 字幕；存在字幕时导出 TXT/JSON。
 2. 没有字幕时，用本 skill 的 `scripts/transcribe_bilibili.py` 下载音轨并执行本地 `faster-whisper`。不得把音频上传到第三方，除非用户明确授权云端 ASR。
 3. 对已有 SRT/VTT/ASR 文本运行 `scripts/normalize_transcript.py`：删除字幕序号和时间轴，使用 OpenCC `t2s` 转成简体中文。
-4. 读取 [两轮校对与文章化协议](references/editorial-protocol.md)。先确认当前和复核模型是本地还是远程；把敏感转录交给非本地模型前必须取得明确授权。随后由当前 ChatGPT/Codex 做全文初校，再做独立编辑复核并由主线程验收。
+4. 按 [校对与文章化协议](references/editorial-protocol.md)，由当前模型校对并对照原文检查事实、数字和专名。复杂稿件可按需要再复读。需要委托其他模型时沿用本次授权。向非本地模型发送敏感转录前须有明确授权。
 5. 输出 Markdown 文章：标题后立即给摘要，再按主题分章节和自然段。不要保留逐句换行、原始行号或时间轴。
 6. 对最终文章运行 `scripts/validate_article.py`。有未确定专名时，另附“待真人确认”；不得静默猜词。
 
@@ -38,10 +38,10 @@ uv run --offline --with opencc-python-reimplemented \
 ## 验收门槛
 
 - 全文为简体中文；数字、专名和限定词与来源一致。
-- 开头有摘要，正文至少两个语义章节，段落按意思组织。
+- 开头有摘要，正文按主题组织，短内容可以只有一章。
 - 无独立字幕序号、时间轴或一行一句的 ASR 排版。
 - 摘要和正文不新增来源中没有的事实。
-- 校对状态准确：没有真人参与就写“ChatGPT 初校 + AI 编辑复核”。
+- 校对状态准确：按实际工作写明校对状态，例如“已对照原字幕校对”。
 
 ## 常见错误
 

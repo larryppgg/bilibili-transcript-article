@@ -20,9 +20,11 @@ def validate(text: str) -> list[dict[str, str]]:
     headings = re.findall(r"(?m)^##\s+(.+?)\s*$", text)
     if not any(re.match(r"^摘要(?:\s|$)", heading) for heading in headings):
         findings.append({"code": "missing_summary", "message": "缺少二级标题“摘要”"})
-    chapter_headings = [heading for heading in headings if not heading.startswith("摘要")]
-    if len(chapter_headings) < 2:
-        findings.append({"code": "missing_chapters", "message": "至少需要两个正文章节"})
+    sections = re.split(r"(?m)^##[ \t]+([^\n]+)\n?", text)
+    auxiliary = re.compile(r"^(?:摘要(?:\s|$)|待真人确认|校对状态)")
+    if not any(body.strip() and not auxiliary.match(heading.strip())
+               for heading, body in zip(sections[1::2], sections[2::2])):
+        findings.append({"code": "missing_chapters", "message": "缺少有正文的主题章节"})
 
     if re.search(r"(?m)^\s*\d+\s*$", text):
         findings.append({"code": "raw_line_numbers", "message": "仍含独立的原始行序号"})
