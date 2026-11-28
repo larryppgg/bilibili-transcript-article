@@ -18,6 +18,7 @@ ALLOWED_PATHS = {
     "SECURITY.md",
     "SKILL.md",
     "agents/openai.yaml",
+    "docs/HANDOFF.md",
     "docs/adr/0001-history-free-public-release.md",
     "docs/adr/README.md",
     "docs/specs/README.md",
