@@ -28,5 +28,5 @@ gitleaks dir . --config .gitleaks.toml --redact --no-banner
 
 ## 本机技能目录同步说明
 
-- 本机 `~/.codex/skills/bilibili-transcript-article` 已是软链，经 `~/.agents/skills/bilibili-transcript-article` 指向本仓库目录（2026-11-30 用 `readlink` 核对），本机技能和本仓是同一份，不存在两处副本。
+- 本机 `~/.codex/skills/bilibili-transcript-article` 已是直接指向本仓库目录的软链（2026-11-30 用 `readlink` 核对），本机技能和本仓是同一份，不存在两处副本。
 - 每次推送由 `.github/workflows/ci.yml` 跑单测、公开发布白名单检查和 gitleaks（工作区加全部历史）。
