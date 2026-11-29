@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 
 
 ALLOWED_PATHS = {
+    ".github/workflows/ci.yml",
     ".gitleaks.toml",
     ".gitignore",
     "AGENTS.md",

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# This repository is public. Every push is checked against the public-release allowlist and scanned for secrets,
+# over the working tree and over the whole history.
+jobs:
+  tests-and-privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Syntax check
+        run: python -m py_compile scripts/*.py tests/*.py
+
+      - name: Unit tests
+        env:
+          TZ: UTC
+        run: uv run --with pytest --with opencc-python-reimplemented --with faster-whisper pytest -q tests
+
+      - name: Public-release allowlist and privacy check
+        run: python scripts/verify_public_release.py .
+
+      - name: Secret scan, working tree
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest dir /repo --config /repo/.gitleaks.toml --redact --no-banner
+
+      - name: Secret scan, full history
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest git /repo --config /repo/.gitleaks.toml --redact --no-banner
