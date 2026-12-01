@@ -185,6 +185,8 @@ uv run --with pytest \
   pytest -q tests
 ```
 
+GitHub Actions（`.github/workflows/ci.yml`）在每次推送和 PR 时跑语法检查、全量测试、公开发布检查和 gitleaks 密钥扫描（工作区和 Git 历史都扫）。
+
 验证 Codex skill 结构：
 
 ```bash
